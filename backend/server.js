@@ -7,6 +7,8 @@ import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import passport from './config/passport.js';
 import authRoutes from './routes/authRoutes.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 
 const app = express();
@@ -69,6 +71,14 @@ app.use('/api', (req, res) => {
         message: 'API endpoint not found'
     });
 });
+
+// Serve the React frontend
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Serve static files from the frontend build directory
+app.use(express.static(
+    path.join(__dirname, '../frontend/dist')
+));
 
 //Start server
 app.listen(PORT,"0.0.0.0" ,() => {
