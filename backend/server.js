@@ -63,21 +63,11 @@ app.get('/api/health', (req, res) => {
     });
 });
 
-//Database connection test endpoint
-app.get('/api/db-test', async (req, res) => {
-  try {
-    const result = await pool.query('SELECT NOW()');
-    res.status(200).json({
-      message: 'Database connection successful',
-      timestamp: result.rows[0].now,
+// Handle nonexistent API endpoints
+app.use('/api', (req, res) => {
+    res.status(404).json({
+        message: 'API endpoint not found'
     });
-  } catch (error) {
-    console.error('Database connection error:', error.message);
-    res.status(500).json({
-      message: 'Database connection error',
-      error: error.message,
-    });
-  }
 });
 
 //Start server
