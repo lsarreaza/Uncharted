@@ -1,28 +1,33 @@
-import { useState, useEffect } from 'react'
-import './App.css'
+
+import { useState } from 'react';
+
+import Navbar from './components/Navbar.jsx';
+import Explore from './pages/Explore.jsx';
+import MyDestinations from './pages/MyDestinations.jsx';
+
+import './App.css';
 
 function App() {
-  const [message, setMessage] = useState('Connecting to backend...');
+    const [currentPage, setCurrentPage] = useState('explore');
 
-  useEffect(() => {
-    fetch('/api/health')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Error connecting to backend');
-        }
-        return response.json();
-      })
-      .then((data) => setMessage(data.message))
-      .catch((error) => {console.error(error); setMessage('Error connecting to backend')});
-  }, []);
+    return (
+        <>
+            <Navbar
+                currentPage={currentPage}
+                setCurrentPage={setCurrentPage}
+            />
 
-  return (
-    <>
-      <h1>Uncharted </h1>
-      <p>The world is yours to discover</p>
-      <p>{message}</p>  
-    </>
-  )
+            <main>
+                {currentPage === 'explore' && <Explore />}
+
+                {currentPage === 'destinations' && <MyDestinations />}
+            </main>
+
+            <footer>
+                <p>Uncharted | The world is yours to discover.</p>
+            </footer>
+        </>
+    );
 }
 
-export default App
+export default App;
