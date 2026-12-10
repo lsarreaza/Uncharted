@@ -1,8 +1,6 @@
 import express from 'express';
-import dotenv from 'dotenv';
-
-dotenv.config();
-
+import pool from './config/db.js';
+import 'dotenv/config';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,9 +12,26 @@ app.use(express.json());
 //Health check endpoint
 app.get('/api/health', (req, res) => {
   res.status(200).json({ 
-    message: 'Uncharted backend is running successfully!', 
+    message: 'Uncharted API is running', 
     status: 'OK'
     });
+});
+
+//Database connection test endpoint
+app.get('/api/db-test', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT NOW()');
+    res.status(200).json({
+      message: 'Database connection successful',
+      timestamp: result.rows[0].now,
+    });
+  } catch (error) {
+    console.error('Database connection error:', error.message);
+    res.status(500).json({
+      message: 'Database connection error',
+      error: error.message,
+    });
+  }
 });
 
 //Start server
