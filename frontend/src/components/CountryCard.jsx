@@ -1,5 +1,54 @@
 
+import { useState } from 'react';
+
 function CountryCard({ country }) {
+    const [saving, setSaving] = useState(false);
+    const [message, setMessage] = useState('');
+    const [error, setError] = useState('');
+
+    // Save country to the user's destinations
+    async function saveDestination() {
+        setSaving(true);
+        setMessage('');
+        setError('');
+
+        try {
+            const response = await fetch('/api/destinations', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    country_code: country.alpha3Code,
+                    country_name: country.name,
+                    flag_url: country.flags?.png || country.flags?.svg || null,
+                    status: 'want_to_visit',
+                    notes: ''
+                })
+            });
+
+            if (response.status === 401) {
+                throw new Error('Please sign in with GitHub to save destinations.');
+            }
+
+            if (response.status === 409) {
+                setMessage('This country is already saved.');
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error('Failed to save destination');
+            }
+
+            setMessage('Destination saved successfully!');
+
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setSaving(false);
+        }
+    }
+
     return (
         <article className="country-card">
             <img
@@ -35,6 +84,27 @@ function CountryCard({ country }) {
                         country.currencies?.map(currency => currency.name).join(', ') || 'N/A'
                     }
                 </p>
+
+                <button
+                    type="button"
+                    className="primary-button"
+                    onClick={saveDestination}
+                    disabled={saving}
+                >
+                    {saving ? 'Saving...' : 'Save Destination'}
+                </button>
+
+                {message && (
+                    <p className="success-message" role="status">
+                        {message}
+                    </p>
+                )}
+
+                {error && (
+                    <p className="error-message" role="alert">
+                        {error}
+                    </p>
+                )}
             </div>
         </article>
     );
