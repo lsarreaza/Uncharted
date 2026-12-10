@@ -3,19 +3,57 @@ import pool from './config/db.js';
 import 'dotenv/config';
 import destinationRoutes from './routes/destinationRoutes.js';
 import countryRoutes from './routes/countryRoutes.js';
+import session from 'express-session';
+import connectPgSimple from 'connect-pg-simple';
+import passport from './config/passport.js';
+import authRoutes from './routes/authRoutes.js';
 
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-//Middleware
+// Session store configuration
+const PgSession = connectPgSimple(session);
+
+if (process.env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+}
+
+// Middleware
 app.use(express.json());
+
+// Session configuration
+app.use(session({
+    store: new PgSession({
+        pool: pool,
+        createTableIfMissing: true
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
+
+// Passport middleware
+app.use(passport.initialize());
+app.use(passport.session());
+
+// //Middleware
+// app.use(express.json());
 
 //Destination routes
 app.use('/api/destinations', destinationRoutes);
 
 //Country routes
 app.use('/api/countries', countryRoutes);
+
+//Authentication routes
+app.use('/api/auth', authRoutes);
 
 //Health check endpoint
 app.get('/api/health', (req, res) => {
