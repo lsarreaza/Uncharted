@@ -68,6 +68,7 @@ function App() {
 
     return (
         <>
+
             <Navbar
                 currentPage={currentPage}
                 setCurrentPage={setCurrentPage}
