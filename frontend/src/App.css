@@ -316,3 +316,94 @@ button:disabled {
         flex-direction: column;
     }
 }
+
+/* Authentication section */
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-link {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #d9c5a0;
+    border-radius: 6px;
+    padding: 10px 15px;
+}
+
+.auth-link:hover {
+    background-color: #d9c5a0;
+    color: #173e36;
+}
+
+/* GitHub user profile */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.profile-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.navbar .logout-button {
+    border: 1px solid #d9c5a0;
+}
+
+/* Sign-in messages and links */
+
+.sign-in-message {
+    color: #52645b;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.sign-in-link {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.auth-error {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.save-button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible {
+    outline: 3px solid #b58b46;
+    outline-offset: 3px;
+}
+
+/* Responsive authentication section */
+
+.navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .auth-section {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}

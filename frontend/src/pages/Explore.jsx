@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import CountryCard from '../components/CountryCard.jsx';
 
-function Explore() {
+function Explore({user}) {
     const [countries, setCountries] = useState([]);
     const [search, setSearch] = useState('');
     const [region, setRegion] = useState('All');
@@ -112,6 +112,7 @@ function Explore() {
                                 <CountryCard
                                     key={country.alpha3Code}
                                     country={country}
+                                    user={user}
                                 />
                             ))}
                         </div>

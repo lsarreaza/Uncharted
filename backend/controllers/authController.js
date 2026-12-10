@@ -1,7 +1,7 @@
 
 // Redirect after successful GitHub login
 export function githubCallback(req, res) {
-    res.redirect('/api/auth/me');
+    res.redirect(process.env.FRONTEND_URL || '/');
 }
 
 // GET: Retrieve the authenticated user

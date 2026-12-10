@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 
-function CountryCard({ country }) {
+function CountryCard({ country, user }) {
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
@@ -85,26 +85,36 @@ function CountryCard({ country }) {
                     }
                 </p>
 
-                <button
-                    type="button"
-                    className="primary-button"
-                    onClick={saveDestination}
-                    disabled={saving}
-                >
-                    {saving ? 'Saving...' : 'Save Destination'}
-                </button>
 
-                {message && (
-                    <p className="success-message" role="status">
-                        {message}
+                {user ? (
+                    <>
+                        <button
+                            type="button"
+                            className="primary-button save-button"
+                            onClick={saveDestination}
+                            disabled={saving}
+                        >
+                            {saving ? 'Saving...' : 'Save Destination'}
+                        </button>
+
+                        {message && (
+                            <p className="success-message" role="status">
+                                {message}
+                            </p>
+                        )}
+
+                        {error && (
+                            <p className="error-message" role="alert">
+                                {error}
+                            </p>
+                        )}
+                    </>
+                ) : (
+                    <p className="sign-in-message">
+                        Sign in to save destinations.
                     </p>
                 )}
 
-                {error && (
-                    <p className="error-message" role="alert">
-                        {error}
-                    </p>
-                )}
             </div>
         </article>
     );
