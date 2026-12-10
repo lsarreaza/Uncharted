@@ -1,12 +1,16 @@
 import express from 'express';
 import pool from './config/db.js';
 import 'dotenv/config';
+import destinationRoutes from './routes/destinationRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 //Middleware
 app.use(express.json());
+
+//Destination routes
+app.use('/api/destinations', destinationRoutes);
 
 
 //Health check endpoint
