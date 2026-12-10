@@ -1,5 +1,7 @@
 
 import express from 'express';
+import { requireAuth } from '../middleware/authMiddleware.js';
+
 
 import {
     getAllDestinations,
@@ -10,17 +12,10 @@ import {
 
 const router = express.Router();
 
-// Require an authenticated user
-router.use((req, res, next) => {
-    if (!req.isAuthenticated()) {
-        return res.status(401).json({
-            message: 'Authentication required'
-        });
-    }
 
-    req.userId = req.user.id;
-    next();
-});
+
+// Applies the authentication middleware to all routes
+router.use(requireAuth);
 
 // Destination CRUD routes
 router.get('/', getAllDestinations);
