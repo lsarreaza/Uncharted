@@ -2,6 +2,8 @@ import express from 'express';
 import pool from './config/db.js';
 import 'dotenv/config';
 import destinationRoutes from './routes/destinationRoutes.js';
+import countryRoutes from './routes/countryRoutes.js';
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -12,6 +14,8 @@ app.use(express.json());
 //Destination routes
 app.use('/api/destinations', destinationRoutes);
 
+//Country routes
+app.use('/api/countries', countryRoutes);
 
 //Health check endpoint
 app.get('/api/health', (req, res) => {
